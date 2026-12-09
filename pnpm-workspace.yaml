@@ -1,0 +1,15 @@
+storeDir: 'D:/.pnpm-store'
+
+# pnpm 12 quarantines packages published in the last 24h by default. Browser-data
+# packages (caniuse-lite, electron-to-chromium, baseline-browser-mapping) republish
+# several times a day, so the default blocks local installs and Vercel builds at
+# random. Disabled for this project.
+minimumReleaseAge: 0
+
+# Reviewed dependency build scripts (pnpm 12 defaults every build script to blocked).
+allowBuilds:
+  esbuild: true
+  prisma: true
+  '@prisma/engines': true
+  sharp: false
+  unrs-resolver: false

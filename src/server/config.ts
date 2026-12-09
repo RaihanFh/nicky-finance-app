@@ -8,8 +8,11 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required (Neon pooled connection string)"),
   AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
   AUTH_GOOGLE_ID: z.string().min(1, "AUTH_GOOGLE_ID is required (Google OAuth client id)"),
-  AUTH_GOOGLE_SECRET: z.string().min(1, "AUTH_GOOGLE_SECRET is required (Google OAuth client secret)"),
-  BLOB_READ_WRITE_TOKEN: z.string().min(1, "BLOB_READ_WRITE_TOKEN is required (Vercel Blob)"),
+  AUTH_GOOGLE_SECRET: z
+    .string()
+    .min(1, "AUTH_GOOGLE_SECRET is required (Google OAuth client secret)"),
+  // Optional until proof photos are wired in Phase 2 (PROOF-1..3).
+  BLOB_READ_WRITE_TOKEN: z.string().min(1).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -19,7 +22,12 @@ export type Env = z.infer<typeof envSchema>;
  * error listing every missing/invalid variable.
  */
 export function parseEnv(source: Record<string, string | undefined> = process.env): Env {
-  const result = envSchema.safeParse(source);
+  // Treat "KEY=" (present but empty) the same as "KEY is not set".
+  const normalized = Object.fromEntries(
+    Object.entries(source).map(([key, value]) => [key, value === "" ? undefined : value]),
+  );
+
+  const result = envSchema.safeParse(normalized);
 
   if (!result.success) {
     const details = result.error.issues

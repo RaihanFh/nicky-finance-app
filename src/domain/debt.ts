@@ -77,9 +77,7 @@ export function parseDueDate(value: string): Date | null {
   const date = new Date(Date.UTC(year, month - 1, day));
 
   const isRealDate =
-    date.getUTCFullYear() === year &&
-    date.getUTCMonth() === month - 1 &&
-    date.getUTCDate() === day;
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 
   return isRealDate ? date : null;
 }

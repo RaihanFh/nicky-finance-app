@@ -14,9 +14,9 @@ describe("signedAmount", () => {
   });
 
   it("rejects unknown categories and negative amounts", () => {
-    expect(() =>
-      signedAmount("TRANSFER" as Parameters<typeof signedAmount>[0], 1000),
-    ).toThrow(RangeError);
+    expect(() => signedAmount("TRANSFER" as Parameters<typeof signedAmount>[0], 1000)).toThrow(
+      RangeError,
+    );
     expect(() => signedAmount("INCOME", -1)).toThrow(RangeError);
   });
 });

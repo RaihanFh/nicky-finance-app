@@ -4,11 +4,7 @@
  * Pure functions only: no I/O, no framework imports.
  */
 
-export type TransactionCategory =
-  | "INCOME"
-  | "EXPENSE"
-  | "INVESTMENT"
-  | "INVESTMENT_WITHDRAWAL";
+export type TransactionCategory = "INCOME" | "EXPENSE" | "INVESTMENT" | "INVESTMENT_WITHDRAWAL";
 
 export interface AmountEntry {
   category: TransactionCategory;

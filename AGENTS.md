@@ -69,6 +69,8 @@ style), Zod, Prisma + PostgreSQL (Neon), Auth.js (Google), Vercel Blob, Recharts
 ## Commands
 
 - `pnpm dev`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
+- `pnpm db:migrate` (create/apply a migration), `pnpm db:seed`, `pnpm db:studio`
+- `pnpm db:migrate:deploy` in CI/production
 
 ## Tooling notes
 
